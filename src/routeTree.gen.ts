@@ -10,33 +10,205 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as DaftarRouteImport } from './routes/daftar'
+import { Route as LupaPasswordRouteImport } from './routes/lupa-password'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as AuthenticatedBerandaRouteImport } from './routes/_authenticated/beranda'
+import { Route as AuthenticatedNotifikasiRouteImport } from './routes/_authenticated/notifikasi'
+import { Route as AuthenticatedPenghuniRouteImport } from './routes/_authenticated/penghuni'
+import { Route as AuthenticatedPetugasRouteImport } from './routes/_authenticated/petugas'
+import { Route as AuthenticatedProfilRouteImport } from './routes/_authenticated/profil'
+import { Route as AuthenticatedRakRouteImport } from './routes/_authenticated/rak'
+import { Route as AuthenticatedPaketIndexRouteImport } from './routes/_authenticated/paket.index'
+import { Route as AuthenticatedPaketIdRouteImport } from './routes/_authenticated/paket.$id'
+import { Route as AuthenticatedPaketBaruRouteImport } from './routes/_authenticated/paket.baru'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DaftarRoute = DaftarRouteImport.update({
+  id: '/daftar',
+  path: '/daftar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LupaPasswordRoute = LupaPasswordRouteImport.update({
+  id: '/lupa-password',
+  path: '/lupa-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedBerandaRoute = AuthenticatedBerandaRouteImport.update({
+  id: '/beranda',
+  path: '/beranda',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedNotifikasiRoute = AuthenticatedNotifikasiRouteImport.update({
+  id: '/notifikasi',
+  path: '/notifikasi',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedPenghuniRoute = AuthenticatedPenghuniRouteImport.update({
+  id: '/penghuni',
+  path: '/penghuni',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedPetugasRoute = AuthenticatedPetugasRouteImport.update({
+  id: '/petugas',
+  path: '/petugas',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedProfilRoute = AuthenticatedProfilRouteImport.update({
+  id: '/profil',
+  path: '/profil',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedRakRoute = AuthenticatedRakRouteImport.update({
+  id: '/rak',
+  path: '/rak',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedPaketIndexRoute = AuthenticatedPaketIndexRouteImport.update({
+  id: '/paket/',
+  path: '/paket/',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedPaketIdRoute = AuthenticatedPaketIdRouteImport.update({
+  id: '/paket/$id',
+  path: '/paket/$id',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedPaketBaruRoute = AuthenticatedPaketBaruRouteImport.update({
+  id: '/paket/baru',
+  path: '/paket/baru',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/daftar': typeof DaftarRoute
+  '/lupa-password': typeof LupaPasswordRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/beranda': typeof AuthenticatedBerandaRoute
+  '/notifikasi': typeof AuthenticatedNotifikasiRoute
+  '/penghuni': typeof AuthenticatedPenghuniRoute
+  '/petugas': typeof AuthenticatedPetugasRoute
+  '/profil': typeof AuthenticatedProfilRoute
+  '/rak': typeof AuthenticatedRakRoute
+  '/paket/$id': typeof AuthenticatedPaketIdRoute
+  '/paket/baru': typeof AuthenticatedPaketBaruRoute
+  '/paket/': typeof AuthenticatedPaketIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/daftar': typeof DaftarRoute
+  '/lupa-password': typeof LupaPasswordRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/beranda': typeof AuthenticatedBerandaRoute
+  '/notifikasi': typeof AuthenticatedNotifikasiRoute
+  '/penghuni': typeof AuthenticatedPenghuniRoute
+  '/petugas': typeof AuthenticatedPetugasRoute
+  '/profil': typeof AuthenticatedProfilRoute
+  '/rak': typeof AuthenticatedRakRoute
+  '/paket/$id': typeof AuthenticatedPaketIdRoute
+  '/paket/baru': typeof AuthenticatedPaketBaruRoute
+  '/paket': typeof AuthenticatedPaketIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/daftar': typeof DaftarRoute
+  '/lupa-password': typeof LupaPasswordRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/_authenticated/beranda': typeof AuthenticatedBerandaRoute
+  '/_authenticated/notifikasi': typeof AuthenticatedNotifikasiRoute
+  '/_authenticated/penghuni': typeof AuthenticatedPenghuniRoute
+  '/_authenticated/petugas': typeof AuthenticatedPetugasRoute
+  '/_authenticated/profil': typeof AuthenticatedProfilRoute
+  '/_authenticated/rak': typeof AuthenticatedRakRoute
+  '/_authenticated/paket/$id': typeof AuthenticatedPaketIdRoute
+  '/_authenticated/paket/baru': typeof AuthenticatedPaketBaruRoute
+  '/_authenticated/paket/': typeof AuthenticatedPaketIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/daftar'
+    | '/lupa-password'
+    | '/reset-password'
+    | '/beranda'
+    | '/notifikasi'
+    | '/penghuni'
+    | '/petugas'
+    | '/profil'
+    | '/rak'
+    | '/paket/$id'
+    | '/paket/baru'
+    | '/paket/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/auth'
+    | '/daftar'
+    | '/lupa-password'
+    | '/reset-password'
+    | '/beranda'
+    | '/notifikasi'
+    | '/penghuni'
+    | '/petugas'
+    | '/profil'
+    | '/rak'
+    | '/paket/$id'
+    | '/paket/baru'
+    | '/paket'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/auth'
+    | '/daftar'
+    | '/lupa-password'
+    | '/reset-password'
+    | '/_authenticated/beranda'
+    | '/_authenticated/notifikasi'
+    | '/_authenticated/penghuni'
+    | '/_authenticated/petugas'
+    | '/_authenticated/profil'
+    | '/_authenticated/rak'
+    | '/_authenticated/paket/$id'
+    | '/_authenticated/paket/baru'
+    | '/_authenticated/paket/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
+  DaftarRoute: typeof DaftarRoute
+  LupaPasswordRoute: typeof LupaPasswordRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +220,141 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/daftar': {
+      id: '/daftar'
+      path: '/daftar'
+      fullPath: '/daftar'
+      preLoaderRoute: typeof DaftarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lupa-password': {
+      id: '/lupa-password'
+      path: '/lupa-password'
+      fullPath: '/lupa-password'
+      preLoaderRoute: typeof LupaPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/beranda': {
+      id: '/_authenticated/beranda'
+      path: '/beranda'
+      fullPath: '/beranda'
+      preLoaderRoute: typeof AuthenticatedBerandaRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/notifikasi': {
+      id: '/_authenticated/notifikasi'
+      path: '/notifikasi'
+      fullPath: '/notifikasi'
+      preLoaderRoute: typeof AuthenticatedNotifikasiRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/penghuni': {
+      id: '/_authenticated/penghuni'
+      path: '/penghuni'
+      fullPath: '/penghuni'
+      preLoaderRoute: typeof AuthenticatedPenghuniRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/petugas': {
+      id: '/_authenticated/petugas'
+      path: '/petugas'
+      fullPath: '/petugas'
+      preLoaderRoute: typeof AuthenticatedPetugasRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/profil': {
+      id: '/_authenticated/profil'
+      path: '/profil'
+      fullPath: '/profil'
+      preLoaderRoute: typeof AuthenticatedProfilRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/rak': {
+      id: '/_authenticated/rak'
+      path: '/rak'
+      fullPath: '/rak'
+      preLoaderRoute: typeof AuthenticatedRakRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/paket/': {
+      id: '/_authenticated/paket/'
+      path: '/paket'
+      fullPath: '/paket/'
+      preLoaderRoute: typeof AuthenticatedPaketIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/paket/$id': {
+      id: '/_authenticated/paket/$id'
+      path: '/paket/$id'
+      fullPath: '/paket/$id'
+      preLoaderRoute: typeof AuthenticatedPaketIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/paket/baru': {
+      id: '/_authenticated/paket/baru'
+      path: '/paket/baru'
+      fullPath: '/paket/baru'
+      preLoaderRoute: typeof AuthenticatedPaketBaruRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedBerandaRoute: typeof AuthenticatedBerandaRoute
+  AuthenticatedNotifikasiRoute: typeof AuthenticatedNotifikasiRoute
+  AuthenticatedPenghuniRoute: typeof AuthenticatedPenghuniRoute
+  AuthenticatedPetugasRoute: typeof AuthenticatedPetugasRoute
+  AuthenticatedProfilRoute: typeof AuthenticatedProfilRoute
+  AuthenticatedRakRoute: typeof AuthenticatedRakRoute
+  AuthenticatedPaketIdRoute: typeof AuthenticatedPaketIdRoute
+  AuthenticatedPaketBaruRoute: typeof AuthenticatedPaketBaruRoute
+  AuthenticatedPaketIndexRoute: typeof AuthenticatedPaketIndexRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedBerandaRoute: AuthenticatedBerandaRoute,
+  AuthenticatedNotifikasiRoute: AuthenticatedNotifikasiRoute,
+  AuthenticatedPenghuniRoute: AuthenticatedPenghuniRoute,
+  AuthenticatedPetugasRoute: AuthenticatedPetugasRoute,
+  AuthenticatedProfilRoute: AuthenticatedProfilRoute,
+  AuthenticatedRakRoute: AuthenticatedRakRoute,
+  AuthenticatedPaketIdRoute: AuthenticatedPaketIdRoute,
+  AuthenticatedPaketBaruRoute: AuthenticatedPaketBaruRoute,
+  AuthenticatedPaketIndexRoute: AuthenticatedPaketIndexRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
+  DaftarRoute: DaftarRoute,
+  LupaPasswordRoute: LupaPasswordRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

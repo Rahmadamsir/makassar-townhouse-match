@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Reads go through the browser Supabase client under row-level security; every multi-step or privileged write is a `security definer` Postgres function called with `supabase.rpc` (it checks the caller, then writes package, events, notification and activity log in one transaction). Why: atomic writes and no client-trusted permissions.
+- `activity_logs`, `package_events`, `packages` and `notifications` have no client insert grants. Why: history must be append-only and written by the server.
+- Roles live in `user_roles`; property scope comes from `property_memberships` via `staff_property_ids()` / `admin_property_ids()`. Why: avoids recursive policies and privilege escalation.
+- Signed-in pages live under `src/routes/_authenticated/` and read the current user with `useMe()` from `src/lib/me.ts`. Why: one source for role, property and timezone.
+- Demo accounts are created only by `src/lib/demo.server.ts` for the property flagged `is_demo`. Why: keeps fictional data isolated from real properties.
+- Dates are formatted with the property timezone through helpers in `src/lib/titipin.ts`. Why: properties can configure their timezone.
