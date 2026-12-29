@@ -8,6 +8,13 @@
       "when": 1797476968733,
       "tag": "0000_titipin_phase1_core",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798526129754,
+      "tag": "0001_bind_package_photo_reads_to_caller",
+      "breakpoints": true
     }
   ]
 }
