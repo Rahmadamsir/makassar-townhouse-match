@@ -35,5 +35,6 @@ use the editor.
 - `activity_logs`, `package_events`, `packages` and `notifications` have no client insert grants. Why: history must be append-only and written by the server.
 - Roles live in `user_roles`; property scope comes from `property_memberships` via `staff_property_ids()` / `admin_property_ids()`. Why: avoids recursive policies and privilege escalation.
 - Signed-in pages live under `src/routes/_authenticated/` and read the current user with `useMe()` from `src/lib/me.ts`. Why: one source for role, property and timezone.
+- Current-user queries are keyed by authenticated user ID through `getMeQueryOptions`; use the authenticated route context to choose that key. Why: account switching must update the shell and page together without reusing another user's profile.
 - Demo accounts are created only by `src/lib/demo.server.ts` for the property flagged `is_demo`. Why: keeps fictional data isolated from real properties.
 - Dates are formatted with the property timezone through helpers in `src/lib/titipin.ts`. Why: properties can configure their timezone.

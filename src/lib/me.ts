@@ -1,4 +1,5 @@
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
+import { useRouteContext } from "@tanstack/react-router";
 
 import { supabase } from "@/integrations/supabase/client";
 import type { AppRole } from "@/lib/titipin";
@@ -70,6 +71,7 @@ async function fetchMe(): Promise<Me> {
 }
 
 export const meQueryOptions = queryOptions({ queryKey: ["me"], queryFn: fetchMe, staleTime: 60_000 });
+export const getMeQueryOptions = (userId: string) => queryOptions({ ...meQueryOptions, queryKey: ["me", userId] });
 
 export function isStaff(me: Me): boolean {
   return me.membership?.status === "approved" && (me.role === "admin" || me.role === "petugas");
@@ -81,7 +83,8 @@ export function isAdmin(me: Me): boolean {
 
 /** Pengguna aktif beserta properti yang sudah disetujui. Hanya dipakai di dalam halaman aplikasi. */
 export function useMe() {
-  const { data } = useSuspenseQuery(meQueryOptions);
+  const { me } = useRouteContext({ from: "/_authenticated" });
+  const { data } = useSuspenseQuery(getMeQueryOptions(me.userId));
   const property = data.property;
   if (!property) throw new Error("Akun belum terhubung dengan tempat tinggal");
   return { ...data, property, tz: property.timezone, staff: isStaff(data), admin: isAdmin(data) };

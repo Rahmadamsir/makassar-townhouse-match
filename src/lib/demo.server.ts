@@ -82,7 +82,7 @@ async function provision() {
   const now = new Date().toISOString();
   const memberships = await supabaseAdmin.from("property_memberships").upsert(
     [
-      ...[ADMIN, ...STAFF].map((a) => ({ user_id: idOf(a.email), property_id: PROPERTY_ID, status: "approved" as const, decided_at: now })),
+      ...[ADMIN, ...STAFF].map((a) => ({ user_id: idOf(a.email), property_id: PROPERTY_ID, requested_room: "", room_id: null, status: "approved" as const, decided_at: now })),
       ...RESIDENTS.map((r) => ({
         user_id: idOf(r.email),
         property_id: PROPERTY_ID,

@@ -12,7 +12,7 @@ import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useSignOut } from "@/hooks/use-sign-out";
 import { supabase } from "@/integrations/supabase/client";
-import { meQueryOptions, type Me } from "@/lib/me";
+import { getMeQueryOptions, meQueryOptions, type Me } from "@/lib/me";
 import { friendlyError } from "@/lib/titipin";
 
 export const Route = createFileRoute("/_authenticated")({
@@ -20,11 +20,7 @@ export const Route = createFileRoute("/_authenticated")({
   beforeLoad: async ({ context }) => {
     const { data } = await supabase.auth.getUser();
     if (!data.user) throw redirect({ to: "/auth" });
-    let me = await context.queryClient.ensureQueryData(meQueryOptions);
-    if (me.userId !== data.user.id) {
-      context.queryClient.clear();
-      me = await context.queryClient.fetchQuery(meQueryOptions);
-    }
+    const me = await context.queryClient.ensureQueryData(getMeQueryOptions(data.user.id));
     return { me };
   },
   pendingComponent: () => (
@@ -38,7 +34,8 @@ export const Route = createFileRoute("/_authenticated")({
 });
 
 function AuthenticatedLayout() {
-  const { data: me } = useSuspenseQuery(meQueryOptions);
+  const context = Route.useRouteContext();
+  const { data: me } = useSuspenseQuery(getMeQueryOptions(context.me.userId));
   if (me.membership?.status === "approved" && me.property) {
     return (
       <AppShell>
